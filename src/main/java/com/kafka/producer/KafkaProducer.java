@@ -23,7 +23,8 @@ public class KafkaProducer {
 		OrderCreatedEvent event = OrderCreatedEvent.newBuilder().
 										setOrderId( order.getId() ).
 										setCustomer( order.getCustomer()).
-										setTotal( order.getTotal() )
+										setTotal( order.getTotal() ).
+										setStatus("CREATED")
 										.build();
 		
 		kafkaTemplate.send("order-created", (String) event.getOrderId(),event );

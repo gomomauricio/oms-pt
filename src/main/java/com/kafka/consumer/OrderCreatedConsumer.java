@@ -29,6 +29,7 @@ public class OrderCreatedConsumer {
 		view.setId( event.getOrderId().toString() );
 		view.setCustomer( event.getCustomer().toString() );
 		view.setTotal( event.getTotal() );
+		view.setStatus( event.getStatus().toString() );
 		 
 		repository.save( view );
 	}
