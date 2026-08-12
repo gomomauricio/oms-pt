@@ -1,5 +1,7 @@
 package com.command.service;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 
 import com.command.model.CreateOrderRequest;
@@ -36,6 +38,15 @@ public class OrderCommandService {
 
 	        return order.getId();
 	    }
+		
+		public Order byId(String id)
+		{
+			 Order  op = repository.findById(id)  
+					                       .orElseThrow( () -> 
+					                                         new RuntimeException( "Order not found: " + id) );
+			 
+			 return op;
+		}
 	    
 	    
 }
